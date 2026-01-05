@@ -1,0 +1,1570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pure Tone Audiometry - Masking</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a237e;
+            --secondary: #283593;
+            --accent: #3949ab;
+            --highlight: #5c6bc0;
+            --text-dark: #1a1a1a;
+            --text-light: #f5f5f5;
+            --bg-light: #f8f9fa;
+            --bg-card: #ffffff;
+            --border: #e0e0e0;
+            --success: #2e7d32;
+            --warning: #f57c00;
+            --danger: #c62828;
+            --info: #0277bd;
+            --shadow: 0 3px 10px rgba(0,0,0,0.08);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            line-height: 1.7;
+            color: var(--text-dark);
+            background: linear-gradient(135deg, #eceff1 0%, #cfd8dc 100%);
+            padding: 20px;
+            direction: ltr;
+        }
+        
+        .arabic {
+            font-family: 'Tajawal', sans-serif;
+            direction: rtl;
+            text-align: right;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        /* Header */
+        .main-header {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 40px 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .main-header::before {
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            opacity: 0.3;
+            animation: moveBackground 20s linear infinite;
+        }
+        
+        @keyframes moveBackground {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(30px, 30px); }
+        }
+        
+        .main-header h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            position: relative;
+            font-weight: 700;
+        }
+        
+        .main-header h2 {
+            font-size: 1.4rem;
+            font-weight: 300;
+            opacity: 0.9;
+            position: relative;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            background: white;
+            padding: 15px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            background: var(--bg-light);
+            border: 2px solid transparent;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 500;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--primary);
+        }
+        
+        .nav-tab:hover {
+            background: var(--highlight);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            margin-bottom: 30px;
+            box-shadow: var(--shadow);
+        }
+        
+        .content-section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            color: var(--primary);
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .section-title i {
+            background: var(--accent);
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+        }
+        
+        /* Content Cards */
+        .content-card {
+            margin-bottom: 25px;
+            padding: 20px;
+            border-radius: var(--radius);
+            background: var(--bg-light);
+            border-left: 4px solid var(--accent);
+            transition: var(--transition);
+        }
+        
+        .content-card:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+        
+        .card-header i {
+            color: var(--accent);
+        }
+        
+        /* Dual Language Content */
+        .english-content {
+            margin-bottom: 20px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed var(--border);
+        }
+        
+        .english-content h4 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .english-content p, .english-content li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+        
+        .arabic-content {
+            background: #f0f4f8;
+            padding: 20px;
+            border-radius: var(--radius);
+            border-right: 4px solid var(--info);
+        }
+        
+        .arabic-content h4 {
+            color: var(--info);
+            margin-bottom: 15px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .arabic-content p, .arabic-content li {
+            margin-bottom: 10px;
+            line-height: 1.9;
+        }
+        
+        /* Special Boxes */
+        .important-note {
+            background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%);
+            border: 2px solid var(--warning);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .important-note::before {
+            content: "!";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            background: var(--warning);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+        
+        .formula-box {
+            background: #e3f2fd;
+            border: 2px solid var(--info);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            font-family: 'Courier New', monospace;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+        
+        .exam-tip {
+            background: #e8f5e9;
+            border: 2px solid var(--success);
+            padding: 20px;
+            border-radius: var(--radius);
+            margin: 20px 0;
+            position: relative;
+        }
+        
+        .exam-tip::before {
+            content: "💡";
+            position: absolute;
+            top: -15px;
+            left: 20px;
+            font-size: 1.5rem;
+        }
+        
+        /* Tables */
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .data-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 500;
+        }
+        
+        .data-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .data-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        
+        .data-table tr:hover {
+            background: #e3f2fd;
+        }
+        
+        /* Lists */
+        .detailed-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        .detailed-list li {
+            padding: 12px;
+            margin-bottom: 10px;
+            background: white;
+            border-left: 4px solid var(--accent);
+            border-radius: 4px;
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+        
+        .detailed-list li::before {
+            content: "→";
+            color: var(--accent);
+            font-weight: bold;
+        }
+        
+        /* Audiogram Display */
+        .audiogram-container {
+            background: #f5f5f5;
+            padding: 25px;
+            border-radius: var(--radius);
+            margin: 25px 0;
+            border: 1px solid var(--border);
+        }
+        
+        .audiogram-title {
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .symbol-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .symbol-item {
+            background: white;
+            padding: 15px;
+            border-radius: var(--radius);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            border: 1px solid var(--border);
+        }
+        
+        .symbol-display {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            border-radius: 4px;
+            background: #e3f2fd;
+        }
+        
+        /* Comparison Boxes */
+        .comparison-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .comparison-box {
+            background: white;
+            padding: 20px;
+            border-radius: var(--radius);
+            border-top: 4px solid var(--accent);
+            box-shadow: var(--shadow);
+        }
+        
+        .comparison-title {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px;
+            margin-top: 40px;
+            background: var(--primary);
+            color: white;
+            border-radius: var(--radius);
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1.1rem;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-header h1 {
+                font-size: 2rem;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .nav-tab {
+                justify-content: center;
+            }
+            
+            .content-section {
+                padding: 20px;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="main-header">
+            <h1><i class="fas fa-ear-listen"></i> Pure-Tone Audiometry: Masking</h1>
+            <h2>موقع مصمم لعيون صبصب </h2>
+        </header>
+        
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <div class="nav-tab active" data-target="section-basics">
+                <i class="fas fa-book"></i> Basic Concepts
+            </div>
+            <div class="nav-tab" data-target="section-rules">
+                <i class="fas fa-ruler"></i> Masking Rules
+            </div>
+            <div class="nav-tab" data-target="section-procedures">
+                <i class="fas fa-clipboard-list"></i> Procedures
+            </div>
+            <div class="nav-tab" data-target="section-advanced">
+                <i class="fas fa-chart-line"></i> Advanced Concepts
+            </div>
+            <div class="nav-tab" data-target="section-audiogram">
+                <i class="fas fa-chart-area"></i> Audiogram Details
+            </div>
+            <div class="nav-tab" data-target="section-exam">
+                <i class="fas fa-graduation-cap"></i> Exam Focus
+            </div>
+        </nav>
+        
+        <!-- Section 1: Basic Concepts -->
+        <section id="section-basics" class="content-section active">
+            <h2 class="section-title"><i class="fas fa-book-open"></i> Basic Concepts</h2>
+            
+            <!-- Card 1: What is Masking? -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-volume-mute"></i>
+                    <h3>What is Masking?</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-question-circle"></i> Definition</h4>
+                    <p><strong>Masking</strong> is the presentation of noise to the non-test ear (NTE) to prevent it from detecting the test signal presented to the test ear (TE). This ensures that responses come only from the TE.</p>
+                    
+                    <h4><i class="fas fa-bullseye"></i> Purpose</h4>
+                    <ul>
+                        <li>Eliminate <strong>cross-hearing</strong> between ears</li>
+                        <li>Obtain accurate thresholds for each ear independently</li>
+                        <li>Prevent <strong>shadow curves</strong> (when poor ear shows better ear's threshold)</li>
+                    </ul>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح مفهوم Masking</h4>
+                    <p>عندما يكون هناك فرق كبير في السمع بين الأذنين، قد تسمع الأذن الأفضل الصوت المقدم للأذن الأسوأ. الـ Masking هو حل هذه المشكلة عن طريق تقديم ضوضاء إلى الأذن الأفضل (الغير مختبرة) لمنعها من سماع الصوت، مما يجبر المريض على الاعتماد على الأذن الأسوأ (المختبرة) فقط.</p>
+                    
+                    <p><strong>مثال عملي:</strong> إذا كانت عتبة السمع في الأذن اليمنى 80 dB وفي اليسرى 20 dB، عند تقديم صوت بقوة 60 dB للأذن اليمنى، قد تسمعه الأذن اليسرى. هنا نستخدم masking في الأذن اليسرى.</p>
+                </div>
+            </div>
+            
+            <!-- Card 2: Cross-Hearing -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-exchange-alt"></i>
+                    <h3>Cross-Hearing & Interaural Attenuation</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-random"></i> Cross-Hearing Definition</h4>
+                    <p>When the non-test (better) ear detects the test signal intended for the test (worse) ear.</p>
+                    
+                    <h4><i class="fas fa-deaf"></i> Interaural Attenuation (IA)</h4>
+                    <p>The reduction in sound intensity as it crosses from one ear to the other through the skull bones.</p>
+                    
+                    <div class="data-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Transducer Type</th>
+                                    <th>Interaural Attenuation</th>
+                                    <th>Clinical Significance</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Supra-aural Earphones</td>
+                                    <td>40-80 dB</td>
+                                    <td>Most variable, average ~40 dB used clinically</td>
+                                </tr>
+                                <tr>
+                                    <td>Insert Earphones</td>
+                                    <td>55-75 dB</td>
+                                    <td>Higher IA, less masking needed</td>
+                                </tr>
+                                <tr>
+                                    <td>Bone Vibrator</td>
+                                    <td>0-15 dB</td>
+                                    <td>Minimal IA, ALWAYS requires masking</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="formula-box">
+                        <strong>Formula:</strong> IA = Intensity at TE - Intensity reaching NTE
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح Cross-Hearing و Interaural Attenuation</h4>
+                    <p>عندما يكون صوت الاختبار قوياً بما يكفي، ينتقل عبر عظام الجمجمة من الأذن المختبرة إلى الأذن الأخرى. مقدار فقدان الصوت خلال هذه الرحلة يسمى Interaural Attenuation.</p>
+                    
+                    <p><strong>أسئلة امتحانية شائعة:</strong></p>
+                    <ul>
+                        <li>متى يحدث Cross-Hearing؟ عندما يكون الفرق بين الأذنين أكبر من قيمة الـ IA</li>
+                        <li>لماذا IA للعظم أقل؟ لأن الصوت ينتقل مباشرة عبر العظام دون عوائق</li>
+                        <li>ما تأثير استخدام Insert Earphones؟ تزيد الـ IA فتقل احتمالية الحاجة للـ Masking</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <!-- Card 3: Test Ear vs Non-Test Ear -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-user-md"></i>
+                    <h3>Test Ear (TE) vs Non-Test Ear (NTE)</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-ear"></i> Definitions</h4>
+                    <ul>
+                        <li><strong>Test Ear (TE):</strong> The ear being evaluated. The pure tone is presented directly to this ear.</li>
+                        <li><strong>Non-Test Ear (NTE):</strong> The ear not being tested. May receive masking noise.</li>
+                        <li><strong>Better Ear:</strong> The ear with better hearing thresholds.</li>
+                        <li><strong>Worse Ear:</strong> The ear with poorer hearing thresholds.</li>
+                    </ul>
+                    
+                    <div class="important-note">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Critical Distinction</h4>
+                        <p>The TE is NOT always the worse ear. During masking, we may test either ear while masking the other. The key is which ear is receiving the pure tone at that moment.</p>
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح TE و NTE</h4>
+                    <p>الأذن المختبرة (TE) هي الأذن التي نريد معرفة عتبة السمع الحقيقية لها. الأذن غير المختبرة (NTE) هي الأذن التي قد نضع فيها الضوضاء لمنعها من التدخل في القياس.</p>
+                    
+                    <p><strong>ملاحظة سريرية مهمة:</strong> عندما يكون هناك شك في أي أذن تسمع، نبدأ باختبار الأذن التي نعتقد أنها الأفضل أولاً، لأن احتمالية احتياجها للـ Masking أقل.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 2: Masking Rules -->
+        <section id="section-rules" class="content-section">
+            <h2 class="section-title"><i class="fas fa-ruler-combined"></i> When to Mask - The 3 Rules</h2>
+            
+            <!-- Rule 1 -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-1"></i>
+                    <h3>Rule 1: Air Conduction (AC) Difference Rule</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-headphones"></i> Statement</h4>
+                    <p>Mask for AC when the difference between the unmasked AC thresholds of the two ears is ≥40 dB for supra-aural earphones or ≥55 dB for insert earphones.</p>
+                    
+                    <h4><i class="fas fa-calculator"></i> Calculation</h4>
+                    <p>Calculate: |AC<sub>right</sub> - AC<sub>left</sub>| ≥ IA value for transducer</p>
+                    
+                    <div class="exam-tip">
+                        <h4><i class="fas fa-lightbulb"></i> Exam Tip</h4>
+                        <p>Remember: 40 dB for supra-aural, 55 dB for insert. If the question doesn't specify, use 40 dB.</p>
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح القاعدة الأولى</h4>
+                    <p>نستخدم masking عندما يكون الفرق بين عتبات السمع الهوائي (AC) للأذنين 40 ديسيبل أو أكثر لسماعات فوق الأذن، أو 55 ديسيبل أو أكثر لسماعات داخل الأذن.</p>
+                    
+                    <p><strong>مثال:</strong> إذا كانت عتبة الـ AC في الأذن اليمنى 20 dB وفي اليسرى 65 dB، الفرق = 45 dB. هنا نحتاج masking لأن 45 > 40.</p>
+                    
+                    <p><strong>سبب القاعدة:</strong> إذا كان الفرق كبيراً، الصوت المقدم للأذن الأسوأ قد يكون قوياً بما يكفي ليصل للأذن الأفضل عبر العظام.</p>
+                </div>
+            </div>
+            
+            <!-- Rule 2 -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-2"></i>
+                    <h3>Rule 2: Bone Conduction (BC) vs Air Conduction Rule</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-bone"></i> Statement</h4>
+                    <p>Mask for BC when the unmasked BC threshold is ≥10 dB better than the AC threshold of either ear.</p>
+                    
+                    <h4><i class="fas fa-search"></i> Clinical Application</h4>
+                    <p>This rule identifies potential air-bone gaps. If BC is significantly better than AC in either ear, there may be a conductive component requiring masking.</p>
+                    
+                    <div class="important-note">
+                        <h4><i class="fas fa-exclamation-circle"></i> Important</h4>
+                        <p>This rule applies to EACH ear individually. Compare BC threshold to AC threshold of the SAME ear, and also to the opposite ear's AC.</p>
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح القاعدة الثانية</h4>
+                    <p>نستخدم masking لعتبة العظم عندما تكون عتبة العظم (BC) أفضل بـ 10 ديسيبل أو أكثر من عتبة الهواء (AC) لأي من الأذنين.</p>
+                    
+                    <p><strong>كيفية التطبيق:</strong></p>
+                    <ol>
+                        <li>نقارن BC للأذن اليمنى مع AC للأذن اليمنى</li>
+                        <li>نقارن BC للأذن اليمنى مع AC للأذن اليسرى</li>
+                        <li>نقارن BC للأذن اليسرى مع AC للأذن اليسرى</li>
+                        <li>نقارن BC للأذن اليسرى مع AC للأذن اليمنى</li>
+                    </ol>
+                    
+                    <p>إذا كان الفرق ≥10 dB في أي من هذه المقارنات، نستخدم masking.</p>
+                </div>
+            </div>
+            
+            <!-- Rule 3 -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-3"></i>
+                    <h3>Rule 3: BC vs Opposite AC Rule</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-arrows-alt-h"></i> Statement</h4>
+                    <p>Mask when the unmasked BC threshold of one ear is ≥40 dB (supra-aural) or ≥55 dB (insert) better than the unmasked AC threshold of the opposite ear.</p>
+                    
+                    <h4><i class="fas fa-link"></i> Relationship to Rule 1</h4>
+                    <p>Rule 3 catches cases where Rule 1 might not apply but cross-hearing could still occur through bone conduction pathway.</p>
+                    
+                    <div class="formula-box">
+                        BC<sub>right</sub> - AC<sub>left</sub> ≥ IA<br>
+                        OR<br>
+                        BC<sub>left</sub> - AC<sub>right</sub> ≥ IA
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح القاعدة الثالثة</h4>
+                    <p>نستخدم masking عندما تكون عتبة العظم (BC) لأذن أفضل بـ 40 ديسيبل أو أكثر (لسماعات فوق الأذن) أو 55 ديسيبل (لسماعات داخل الأذن) من عتبة الهواء (AC) للأذن الأخرى.</p>
+                    
+                    <p><strong>الفرق بين القاعدة 1 والقاعدة 3:</strong></p>
+                    <ul>
+                        <li>القاعدة 1: تقارن AC مع AC</li>
+                        <li>القاعدة 3: تقارن BC مع AC للأذن الأخرى</li>
+                    </ul>
+                    
+                    <p><strong>مثال سريري:</strong> إذا كانت BC لليمين = 10 dB و AC لليسار = 55 dB، الفرق = 45 dB. هنا نحتاج masking لأن 45 > 40.</p>
+                </div>
+            </div>
+            
+            <!-- Rule Summary -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-clipboard-check"></i>
+                    <h3>Summary: When to Mask</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-list-check"></i> Quick Reference Guide</h4>
+                    <div class="comparison-container">
+                        <div class="comparison-box">
+                            <h5 class="comparison-title"><i class="fas fa-headphones"></i> For Air Conduction</h5>
+                            <ul>
+                                <li>Always check Rule 1 first</li>
+                                <li>Calculate: |AC<sub>R</sub> - AC<sub>L</sub>| ≥ IA</li>
+                                <li>IA = 40 dB (supra-aural) or 55 dB (insert)</li>
+                                <li>If yes → Mask for AC</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="comparison-box">
+                            <h5 class="comparison-title"><i class="fas fa-bone"></i> For Bone Conduction</h5>
+                            <ul>
+                                <li>ALWAYS mask for BC if air-bone gap >10 dB</li>
+                                <li>Check Rules 2 and 3</li>
+                                <li>Compare BC to both ears' AC</li>
+                                <li>If any comparison ≥ threshold → Mask</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> ملخص متى نستخدم Masking</h4>
+                    <div class="important-note">
+                        <p><strong>تذكر دائماً:</strong> الأخطاء في تطبيق قواعد الـ Masking تؤدي إلى تشخيص خاطئ، علاج غير مناسب، ومشاكل قانونية.</p>
+                    </div>
+                    
+                    <p><strong>خوارزمية القرار السريري:</strong></p>
+                    <ol>
+                        <li>أخذ العتبات غير المخفاة لـ AC و BC</li>
+                        <li>تطبيق القاعدة 1 لـ AC</li>
+                        <li>تطبيق القاعدتين 2 و 3 لـ BC</li>
+                        <li>إذا احتجنا masking لـ BC، نطبقه أولاً</li>
+                        <li>ثم نعيد فحص AC مع masking إذا لزم</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3: Procedures -->
+        <section id="section-procedures" class="content-section">
+            <h2 class="section-title"><i class="fas fa-clipboard-check"></i> Masking Procedures</h2>
+            
+            <!-- Initial Masking Level -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Initial Masking Level (IML) Calculation</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-calculator"></i> For Air Conduction</h4>
+                    <div class="formula-box">
+                        IML<sub>AC</sub> = AC<sub>NTE</sub> + 5 dB (MEM correction) + 10 dB (safety factor)
+                    </div>
+                    
+                    <p><strong>Example:</strong> If AC threshold in NTE is 20 dB:</p>
+                    <p>IML = 20 + 5 + 10 = 35 dB HL</p>
+                    
+                    <h4><i class="fas fa-bone"></i> For Bone Conduction</h4>
+                    <div class="formula-box">
+                        IML<sub>BC</sub> = AC<sub>NTE</sub> + 5 dB + 10 dB + Occlusion Effect (OE)
+                    </div>
+                    
+                    <p><strong>Occlusion Effect Values (approximate):</strong></p>
+                    <ul>
+                        <li>250 Hz: 30 dB (supra-aural), 10 dB (insert), 0 dB (open)</li>
+                        <li>500 Hz: 20 dB (supra-aural), 10 dB (insert)</li>
+                        <li>1000 Hz: 10 dB (supra-aural), 0 dB (insert)</li>
+                        <li>2000 Hz+: Minimal to no OE</li>
+                    </ul>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح حساب IML</h4>
+                    <p>مستوى الـ Masking الأولي هو مستوى الضوضاء الذي نبدأ به في الأذن غير المختبرة.</p>
+                    
+                    <p><strong>للتوصيل الهوائي:</strong></p>
+                    <p>نأخذ عتبة الـ AC في الأذن غير المختبرة، نضيف 5 ديسيبل (MEM correction)، ثم 10 ديسيبل (عامل أمان).</p>
+                    
+                    <p><strong>للتوصيل العظمي:</strong></p>
+                    <p>نضيف تأثير الانسداد (Occlusion Effect) لأنه عندما نغطي الأذن بالسماعة، يزداد مستوى الصوت الذي يصل إلى الأذن عبر العظام.</p>
+                    
+                    <div class="exam-tip">
+                        <p><strong>سؤال امتحاني شائع:</strong> "لماذا نضيف Occlusion Effect فقط لـ BC وليس لـ AC؟"</p>
+                        <p>الإجابة: لأن OE يحدث فقط للصوت الذي ينتقل عبر العظام، وليس للصوت الذي ينتقل عبر الهواء.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Plateau Method -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-mountain"></i>
+                    <h3>The Plateau Method - Step by Step</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-footsteps"></i> Procedure</h4>
+                    <ol class="detailed-list">
+                        <li>Re-establish unmasked threshold in TE</li>
+                        <li>Present masking noise to NTE at IML</li>
+                        <li>Re-measure threshold in TE with masking</li>
+                        <li>Increase masking by 10 dB, re-measure</li>
+                        <li>Repeat until 3 consecutive thresholds are within ±5 dB</li>
+                        <li>This stable region is the PLATEAU (true threshold)</li>
+                    </ol>
+                    
+                    <h4><i class="fas fa-ruler"></i> Plateau Width Requirements</h4>
+                    <p>A valid plateau should be at least 15-20 dB wide. Narrow plateaus indicate:</p>
+                    <ul>
+                        <li>Conductive loss in NTE</li>
+                        <li>High risk of overmasking</li>
+                        <li>Poor test reliability</li>
+                    </ul>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح طريقة الهضبة (Plateau Method)</h4>
+                    <p>هي الطريقة القياسية لتحديد العتبة الحقيقية باستخدام الـ Masking.</p>
+                    
+                    <p><strong>ماذا نبحث عنه:</strong></p>
+                    <ul>
+                        <li><strong>Undermasking:</strong> العتبة ترتفع مع زيادة الـ Masking</li>
+                        <li><strong>Plateau:</strong> العتبة تثبت رغم زيادة الـ Masking</li>
+                        <li><strong>Overmasking:</strong> العتبة ترتفع مرة أخرى بعد الهضبة</li>
+                    </ul>
+                    
+                    <p><strong>شرح بياني:</strong></p>
+                    <p>عند رسم العتبة مقابل مستوى الـ Masking، نرى ثلاثة مناطق:</p>
+                    <ol>
+                        <li>منحنى صاعد (Undermasking) - الصوت يسمع في الأذن غير المختبرة</li>
+                        <li>خط أفقي (Plateau) - الصوت يسمع في الأذن المختبرة فقط</li>
+                        <li>منحنى صاعد مرة أخرى (Overmasking) - الضوضاء تخفي الأذن المختبرة</li>
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- Occlusion Effect -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-ear"></i>
+                    <h3>Occlusion Effect & Bing Test</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-search"></i> What is Occlusion Effect?</h4>
+                    <p>An increase in bone-conduction signal level when the ear canal is occluded (covered by an earphone).</p>
+                    
+                    <h4><i class="fas fa-vial"></i> Audiometric Bing Test Procedure</h4>
+                    <ol>
+                        <li>Obtain unoccluded BC threshold</li>
+                        <li>Place earphone over NTE (no noise)</li>
+                        <li>Re-test BC threshold (occluded)</li>
+                        <li>Calculate: OE = Unoccluded BC - Occluded BC</li>
+                    </ol>
+                    
+                    <div class="important-note">
+                        <h4><i class="fas fa-exclamation-circle"></i> Diagnostic Significance</h4>
+                        <p>OE is PRESENT in normal ears and sensorineural HL. OE is ABSENT or REDUCED in conductive HL. This makes the Bing test a valuable diagnostic tool.</p>
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح تأثير الانسداد واختبار Bing</h4>
+                    <p>عندما تغلق الأذن (بوضع سماعة عليها)، يزداد مستوى الصوت الذي يصل إليها عبر العظام. هذا هو تأثير الانسداد.</p>
+                    
+                    <p><strong>كيفية قياس OE:</strong></p>
+                    <p>1. نقيس عتبة العظم بدون تغطية الأذن<br>
+                    2. نغطي الأذن بسماعة (بدون ضوضاء)<br>
+                    3. نعيد قياس عتبة العظم<br>
+                    4. الفرق بين القياسين هو OE</p>
+                    
+                    <p><strong>أهمية سريرية:</strong> إذا اختفى OE، يشير ذلك إلى وجود مكون توصيلي في فقدان السمع.</p>
+                    
+                    <div class="exam-tip">
+                        <p><strong>سؤال امتحاني:</strong> "متى يكون OE كبيراً؟ ومتى يكون صغيراً؟"</p>
+                        <p>الإجابة: OE يكون كبيراً في الترددات المنخفضة (250-500 Hz) ويكاد يختفي عند 2000 Hz فما فوق.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 4: Advanced Concepts -->
+        <section id="section-advanced" class="content-section">
+            <h2 class="section-title"><i class="fas fa-chart-network"></i> Advanced Concepts</h2>
+            
+            <!-- Masking Dilemma -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-exclamation-triangle"></i>
+                    <h3>Masking Dilemma</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-puzzle-piece"></i> Definition</h4>
+                    <p>A situation where overmasking occurs at the initial masking level, making valid masking impossible. This happens when both ears have large air-bone gaps (>40-50 dB).</p>
+                    
+                    <h4><i class="fas fa-arrows-alt"></i> Why It Happens</h4>
+                    <p>When you try to mask one ear, the noise crosses over and masks the other ear immediately because:</p>
+                    <ul>
+                        <li>Large ABG in both ears means poor AC but good BC</li>
+                        <li>Low IA for bone conduction (~0 dB)</li>
+                        <li>Noise presented to NTE crosses immediately to TE</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-lightbulb"></i> Clinical Solution</h4>
+                    <p>Document as "masking dilemma - unable to obtain valid masked thresholds." Consider:</p>
+                    <ul>
+                        <li>Using insert earphones to maximize IA</li>
+                        <li>Attempting masking at different frequencies</li>
+                        <li>Documenting the limitation clearly in report</li>
+                    </ul>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح معضلة الـ Masking</h4>
+                    <p>هي الحالة التي يحدث فيها Overmasking فوراً عند بدء الـ Masking، مما يجعل الحصول على عتبة صالحة مستحيلاً.</p>
+                    
+                    <p><strong>متى تحدث:</strong> عندما يكون هناك فجوة هوائية-عظمية كبيرة في كلتا الأذنين (مثلاً AC = 70 dB, BC = 20 dB في كلتا الأذنين).</p>
+                    
+                    <p><strong>السبب:</strong> الضوضاء المقدمة لأذن تنتقل فوراً عبر العظام إلى الأذن الأخرى وتخفيها، لأن الـ IA للعظم ≈ 0 dB.</p>
+                    
+                    <p><strong>الحل السريري:</strong> توثيق أن الـ Masking غير ممكن، والبحث عن طرق بديلة للتقييم.</p>
+                </div>
+            </div>
+            
+            <!-- Central Masking -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-brain"></i>
+                    <h3>Central Masking</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-mind"></i> Definition</h4>
+                    <p>An increase in threshold (typically 5-10 dB) when noise is presented to the opposite ear, even though the noise is not intense enough to cause peripheral masking.</p>
+                    
+                    <h4><i class="fas fa-project-diagram"></i> Mechanism</h4>
+                    <p>Occurs at the central auditory nervous system level. The brain has difficulty detecting the signal in one ear when noise is present in the opposite ear.</p>
+                    
+                    <h4><i class="fas fa-chart-line"></i> Characteristics</h4>
+                    <ul>
+                        <li>Typically 5-10 dB threshold shift</li>
+                        <li>Not frequency-specific</li>
+                        <li>Occurs even with low-level noise</li>
+                        <li>Affects both AC and BC testing</li>
+                    </ul>
+                    
+                    <div class="exam-tip">
+                        <h4><i class="fas fa-lightbulb"></i> Distinguishing Feature</h4>
+                        <p>Central masking shows as a consistent, small threshold shift (5-10 dB) that doesn't increase with higher masking levels. Overmasking shows progressive threshold increase.</p>
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح Central Masking</h4>
+                    <p>هو ارتفاع بسيط في العتبة (5-10 ديسيبل) يحدث عندما نضع ضوضاء في الأذن المقابلة، حتى لو كانت الضوضاء غير قوية بما يكفي لإخفاء الصوت طرفياً.</p>
+                    
+                    <p><strong>الفرق بين Central Masking و Overmasking:</strong></p>
+                    <table class="data-table">
+                        <tr>
+                            <th>Central Masking</th>
+                            <th>Overmasking</th>
+                        </tr>
+                        <tr>
+                            <td>يحدث في الجهاز العصبي المركزي</td>
+                            <td>يحدث في الأذن الطرفية</td>
+                        </tr>
+                        <tr>
+                            <td>ارتفاع ثابت 5-10 dB</td>
+                            <td>ارتفاع متزايد مع زيادة الضوضاء</td>
+                        </tr>
+                        <tr>
+                            <td>يحدث حتى مع ضوضاء منخفضة</td>
+                            <td>يحتاج ضوضاء عالية</td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+            
+            <!-- Maximum Masking Level -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <h3>Maximum Masking Level & Overmasking</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-exclamation-circle"></i> Overmasking Definition</h4>
+                    <p>When masking noise in the NTE is so intense that it crosses over to the TE and masks the test signal there.</p>
+                    
+                    <div class="formula-box">
+                        Overmasking occurs when:<br>
+                        Masking Noise in NTE ≥ IA + BC threshold of TE
+                    </div>
+                    
+                    <h4><i class="fas fa-calculator"></i> Maximum Masking Level (MML)</h4>
+                    <p>The highest masking level that can be used without causing overmasking.</p>
+                    
+                    <div class="formula-box">
+                        MML = Lowest overmasking level - 5 dB
+                    </div>
+                    
+                    <h4><i class="fas fa-chart-bar"></i> Factors Increasing Overmasking Risk</h4>
+                    <ul>
+                        <li>Low IA (especially with bone conduction)</li>
+                        <li>Good BC thresholds in TE</li>
+                        <li>Poor AC thresholds in NTE</li>
+                        <li>Large occlusion effect</li>
+                        <li>Use of supra-aural vs insert earphones</li>
+                    </ul>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح Overmasking و MML</h4>
+                    <p>Overmasking يحدث عندما تكون الضوضاء في الأذن غير المختبرة قوية جداً، فتنتقل إلى الأذن المختبرة وتخفي الصوت فيها.</p>
+                    
+                    <p><strong>حساب MML:</strong></p>
+                    <p>1. نحدد مستوى الضوضاء الذي يبدأ عنده الـ Overmasking<br>
+                    2. نطرح 5 ديسيبل<br>
+                    3. الناتج هو الـ MML</p>
+                    
+                    <p><strong>مثال:</strong> إذا بدأ الـ Overmasking عند 80 dB، فإن MML = 75 dB.</p>
+                    
+                    <div class="important-note">
+                        <p><strong>تذكر:</strong> الـ MML ليس ثابتاً. يتغير مع تغير التردد وحالة الأذن ونوع السماعات.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 5: Audiogram Details -->
+        <section id="section-audiogram" class="content-section">
+            <h2 class="section-title"><i class="fas fa-chart-area"></i> Audiogram Symbols & Interpretation</h2>
+            
+            <!-- Audiogram Symbols -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-shapes"></i>
+                    <h3>Audiogram Symbols Legend</h3>
+                </div>
+                
+                <div class="english-content">
+                    <div class="audiogram-container">
+                        <h4 class="audiogram-title"><i class="fas fa-key"></i> Standard Audiometric Symbols</h4>
+                        
+                        <div class="symbol-grid">
+                            <div class="symbol-item">
+                                <div class="symbol-display" style="background: #e3f2fd;">○</div>
+                                <div>
+                                    <strong>Right AC Unmasked</strong><br>
+                                    Air conduction, no masking
+                                </div>
+                            </div>
+                            
+                            <div class="symbol-item">
+                                <div class="symbol-display" style="background: #f3e5f5;">×</div>
+                                <div>
+                                    <strong>Left AC Unmasked</strong><br>
+                                    Air conduction, no masking
+                                </div>
+                            </div>
+                            
+                            <div class="symbol-item">
+                                <div class="symbol-display" style="background: #e8f5e9;">△</div>
+                                <div>
+                                    <strong>Right AC Masked</strong><br>
+                                    Air conduction with masking
+                                </div>
+                            </div>
+                            
+                            <div class="symbol-item">
+                                <div class="symbol-display" style="background: #fff3e0;">□</div>
+                                <div>
+                                    <strong>Left AC Masked</strong><br>
+                                    Air conduction with masking
+                                </div>
+                            </div>
+                            
+                            <div class="symbol-item">
+                                <div class="symbol-display" style="background: #fce4ec;">[</div>
+                                <div>
+                                    <strong>Right BC Masked</strong><br>
+                                    Bone conduction with masking
+                                </div>
+                            </div>
+                            
+                            <div class="symbol-item">
+                                <div class="symbol-display" style="background: #e0f7fa;">]</div>
+                                <div>
+                                    <strong>Left BC Masked</strong><br>
+                                    Bone conduction with masking
+                                </div>
+                            </div>
+                            
+                            <div class="symbol-item">
+                                <div class="symbol-display" style="background: #f3e5f5;"><</div>
+                                <div>
+                                    <strong>Right BC Unmasked</strong><br>
+                                    Bone conduction, no masking
+                                </div>
+                            </div>
+                            
+                            <div class="symbol-item">
+                                <div class="symbol-display" style="background: #e8eaf6;">></div>
+                                <div>
+                                    <strong>Left BC Unmasked</strong><br>
+                                    Bone conduction, no masking
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح رموز مخطط السمع</h4>
+                    <p><strong>تذكر:</strong> الرموز المختلفة تساعدنا على التمييز بين:</p>
+                    <ol>
+                        <li>الأذن اليمنى vs اليسرى</li>
+                        <li>التوصيل الهوائي vs العظمي</li>
+                        <li>مع masking vs بدون masking</li>
+                    </ol>
+                    
+                    <p><strong>أخطاء شائعة في الامتحانات:</strong></p>
+                    <ul>
+                        <li>الخلط بين رموز اليمنى واليسرى</li>
+                        <li>عدم تمييز الـ Masked من الـ Unmasked</li>
+                        <li>الخلط بين رموز الـ AC و BC</li>
+                    </ul>
+                    
+                    <div class="exam-tip">
+                        <p><strong>تلميح:</strong> دائماً اكتب مفتاح الرموز في بداية الإجابة لتحصل على درجات إضافية.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Hearing Loss Types -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-assistive-listening-systems"></i>
+                    <h3>Hearing Loss Types on Audiogram</h3>
+                </div>
+                
+                <div class="english-content">
+                    <div class="comparison-container">
+                        <div class="comparison-box">
+                            <h5 class="comparison-title"><i class="fas fa-check-circle"></i> Normal Hearing</h5>
+                            <ul>
+                                <li>AC ≤ 20 dB HL at all frequencies</li>
+                                <li>BC ≤ 20 dB HL at all frequencies</li>
+                                <li>No air-bone gap (ABG < 10 dB)</li>
+                                <li>AC and BC symbols overlap</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="comparison-box">
+                            <h5 class="comparison-title"><i class="fas fa-ear"></i> Conductive HL</h5>
+                            <ul>
+                                <li>BC ≤ 20 dB HL (normal)</li>
+                                <li>AC > 20 dB HL (elevated)</li>
+                                <li>Air-bone gap > 10 dB</li>
+                                <li>AC and BC separated by gap</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="comparison-box">
+                            <h5 class="comparison-title"><i class="fas fa-brain"></i> Sensorineural HL</h5>
+                            <ul>
+                                <li>Both AC and BC > 20 dB HL</li>
+                                <li>No air-bone gap (ABG < 10 dB)</li>
+                                <li>AC and BC symbols overlap</li>
+                                <li>Both elevated equally</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="comparison-box">
+                            <h5 class="comparison-title"><i class="fas fa-balance-scale"></i> Mixed HL</h5>
+                            <ul>
+                                <li>Both AC and BC > 20 dB HL</li>
+                                <li>Air-bone gap > 10 dB</li>
+                                <li>AC elevated more than BC</li>
+                                <li>Gap between AC and BC symbols</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> شرح أنواع فقدان السمع على المخطط</h4>
+                    
+                    <p><strong>الفرق الحاسم:</strong> وجود أو عدم وجود فجوة هوائية-عظمية (Air-Bone Gap).</p>
+                    
+                    <table class="data-table">
+                        <tr>
+                            <th>النوع</th>
+                            <th>AC</th>
+                            <th>BC</th>
+                            <th>ABG</th>
+                        </tr>
+                        <tr>
+                            <td>طبيعي</td>
+                            <td>طبيعي</td>
+                            <td>طبيعي</td>
+                            <td>لا يوجد</td>
+                        </tr>
+                        <tr>
+                            <td>توصيلي</td>
+                            <td>مرتفع</td>
+                            <td>طبيعي</td>
+                            <td>> 10 dB</td>
+                        </tr>
+                        <tr>
+                            <td>حسي عصبي</td>
+                            <td>مرتفع</td>
+                            <td>مرتفع</td>
+                            <td>لا يوجد</td>
+                        </tr>
+                        <tr>
+                            <td>مختلط</td>
+                            <td>مرتفع</td>
+                            <td>مرتفع</td>
+                            <td>> 10 dB</td>
+                        </tr>
+                    </table>
+                    
+                    <div class="exam-tip">
+                        <p><strong>سؤال شائع:</strong> "كيف نميز بين الحسي العصبي والمختلط؟"</p>
+                        <p>الإجابة: في الحسي العصبي، AC وBC متساويان تقريباً. في المختلط، AC أسوأ من BC بفارق >10 dB.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 6: Exam Focus -->
+        <section id="section-exam" class="content-section">
+            <h2 class="section-title"><i class="fas fa-graduation-cap"></i> Exam Preparation Focus</h2>
+            
+            <!-- Common Exam Questions -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Common Exam Questions & How to Answer</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-question"></i> Question Type 1: When to Mask?</h4>
+                    <p><strong>Sample Question:</strong> "A patient has AC thresholds: Right = 60 dB, Left = 20 dB. Insert earphones were used. Do you need masking?"</p>
+                    
+                    <p><strong>Answer Process:</strong></p>
+                    <ol>
+                        <li>Calculate difference: |60 - 20| = 40 dB</li>
+                        <li>IA for insert earphones = 55 dB</li>
+                        <li>40 dB < 55 dB → No masking needed for Rule 1</li>
+                        <li>Check other rules if BC data provided</li>
+                    </ol>
+                    
+                    <h4><i class="fas fa-question"></i> Question Type 2: IML Calculation</h4>
+                    <p><strong>Sample Question:</strong> "Calculate IML for BC at 500 Hz. AC in NTE = 30 dB. Using supra-aural earphones."</p>
+                    
+                    <p><strong>Answer:</strong></p>
+                    <div class="formula-box">
+                        IML = 30 (AC<sub>NTE</sub>) + 5 (MEM) + 10 (safety) + 20 (OE at 500 Hz) = 65 dB
+                    </div>
+                    
+                    <h4><i class="fas fa-question"></i> Question Type 3: Plateau Interpretation</h4>
+                    <p><strong>Sample Question:</strong> "When increasing masking from 40 to 70 dB, the threshold stays at 50 dB. What does this indicate?"</p>
+                    
+                    <p><strong>Answer:</strong> This is a PLATEAU. The true threshold is 50 dB. The width is 30 dB (70-40), which is adequate.</p>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> أسئلة امتحانية متوقعة</h4>
+                    
+                    <div class="important-note">
+                        <p><strong>أسئلة الحساب:</strong></p>
+                        <ol>
+                            <li>متى نستخدم masking؟ (تطبيق القواعد الثلاث)</li>
+                            <li>حساب IML لـ AC و BC</li>
+                            <li>حساب عرض الهضبة</li>
+                            <li>حساب الـ OE من خلال اختبار Bing</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="important-note">
+                        <p><strong>أسئلة التفسير:</strong></p>
+                        <ol>
+                            <li>شرح منحنى الـ Masking (أين Undermasking، Plateau، Overmasking)</li>
+                            <li>تفسير مخطط سمع مع رموز مختلفة</li>
+                            <li>تحديد نوع فقدان السمع مع ذكر السبب</li>
+                            <li>شرح معضلة الـ Masking وكيفية التعامل معها</li>
+                        </ol>
+                    </div>
+                    
+                    <div class="important-note">
+                        <p><strong>أسئلة المفاهيم:</strong></p>
+                        <ol>
+                            <li>الفرق بين Central Masking و Overmasking</li>
+                            <li>لماذا IA للعظم أقل من IA للهواء؟</li>
+                            <li>تأثير استخدام Insert vs Supra-aural earphones على الـ Masking</li>
+                            <li>الأهمية التشخيصية لاختبار Bing</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Critical Points -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <h3>Critical Points That Students Often Miss</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-times-circle"></i> Common Mistakes</h4>
+                    <ul>
+                        <li><strong>Mistake 1:</strong> Forgetting that bone conduction ALWAYS requires masking when ABG > 10 dB</li>
+                        <li><strong>Mistake 2:</strong> Using wrong IA values (40 vs 55 dB)</li>
+                        <li><strong>Mistake 3:</strong> Forgetting to add occlusion effect for BC IML</li>
+                        <li><strong>Mistake 4:</strong> Not recognizing when no plateau can be obtained</li>
+                        <li><strong>Mistake 5:</strong> Confusing shadow curve with true threshold</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-check-circle"></i> Must-Know Values</h4>
+                    <div class="data-table">
+                        <table>
+                            <tr>
+                                <th>Concept</th>
+                                <th>Value</th>
+                                <th>Importance</th>
+                            </tr>
+                            <tr>
+                                <td>IA for supra-aural</td>
+                                <td>40 dB</td>
+                                <td>Rule 1 threshold</td>
+                            </tr>
+                            <tr>
+                                <td>IA for insert</td>
+                                <td>55 dB</td>
+                                <td>Rule 1 threshold</td>
+                            </tr>
+                            <tr>
+                                <td>IA for bone</td>
+                                <td>0-15 dB</td>
+                                <td>Always mask BC</td>
+                            </tr>
+                            <tr>
+                                <td>ABG significance</td>
+                                <td>> 10 dB</td>
+                                <td>Indicates conductive component</td>
+                            </tr>
+                            <tr>
+                                <td>Plateau minimum width</td>
+                                <td>15-20 dB</td>
+                                <td>Test validity</td>
+                            </tr>
+                            <tr>
+                                <td>Central masking effect</td>
+                                <td>5-10 dB</td>
+                                <td>Expected threshold shift</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> نقاط يخطئ بها الطلاب غالباً</h4>
+                    
+                    <p><strong>أخطاء في الحساب:</strong></p>
+                    <ul>
+                        <li>نسيان إضافة عامل الأمان (10 dB) في حساب IML</li>
+                        <li>نسيان إضافة الـ MEM correction (5 dB)</li>
+                        <li>استخدام قيمة OE خاطئة للتردد الخطأ</li>
+                        <li>الخلط بين dB HL و dB SPL</li>
+                    </ul>
+                    
+                    <p><strong>أخطاء في التفسير:</strong></p>
+                    <ul>
+                        <li>اعتبار أي ارتفاع في العتبة هو Overmasking (قد يكون Central masking)</li>
+                        <li>عدم تمييز أن الهضبة الضيقة تشير إلى مشكلة (ليست نتيجة صالحة)</li>
+                        <li>الاعتقاد أن الـ Masking مطلوب فقط عندما يكون الفرق "كبيراً" بدون تحديد رقمي</li>
+                    </ul>
+                    
+                    <div class="exam-tip">
+                        <p><strong>نصيحة أخيرة:</strong> دائماً اكتب وحدات القياس (dB HL)، واذكر نوع السماعات المستخدمة، واكتب جميع خطوات الحساب.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Final Checklist -->
+            <div class="content-card">
+                <div class="card-header">
+                    <i class="fas fa-clipboard-list"></i>
+                    <h3>Final Exam Checklist</h3>
+                </div>
+                
+                <div class="english-content">
+                    <h4><i class="fas fa-list-check"></i> Before the Exam</h4>
+                    <ul>
+                        <li>✓ Memorize the 3 masking rules</li>
+                        <li>✓ Know IA values for all transducers</li>
+                        <li>✓ Practice IML calculations</li>
+                        <li>✓ Understand plateau method steps</li>
+                        <li>✓ Recognize all audiogram symbols</li>
+                        <li>✓ Distinguish HL types</li>
+                    </ul>
+                    
+                    <h4><i class="fas fa-pencil-alt"></i> During the Exam</h4>
+                    <ul>
+                        <li>✓ Read question carefully - note transducer type</li>
+                        <li>✓ Apply rules systematically</li>
+                        <li>✓ Show all calculation steps</li>
+                        <li>✓ Include units in all answers</li>
+                        <li>✓ Draw diagrams when helpful</li>
+                        <li>✓ Check answer makes clinical sense</li>
+                    </ul>
+                </div>
+                
+                <div class="arabic-content arabic">
+                    <h4><i class="fas fa-language"></i> قائمة المراجعة النهائية</h4>
+                    
+                    <div class="important-note">
+                        <p><strong>تأكد أنك تعرف:</strong></p>
+                        <ol>
+                            <li>القواعد الثلاث للـ Masking وأرقامها</li>
+                            <li>قيم الـ IA لكل نوع سماعات</li>
+                            <li>طريقة حساب IML لـ AC و BC</li>
+                            <li>كيفية تفسير منحنى الـ Masking</li>
+                            <li>رموز مخطط السمع كلها</li>
+                            <li>الفرق بين أنواع فقدان السمع الأربعة</li>
+                            <li>مشاكل الـ Masking (Dilemma, Central, Overmasking)</li>
+                            <li>كيفية عمل اختبار Bing</li>
+                        </ol>
+                    </div>
+                    
+                    <p><strong>في قاعة الامتحان:</strong></p>
+                    <ol>
+                        <li>اقرأ السؤال بعناية - قد تكون هناك معلومات مخفية</li>
+                        <li>حدد نوع السماعات أولاً (هذا يغير الأرقام)</li>
+                        <li>طبق القواعد بالترتيب</li>
+                        <li>اكتب جميع خطوات الحساب</li>
+                        <li>راجع إجابتك - هل هي منطقية سريرياً؟</li>
+                    </ol>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Footer -->
+        <footer class="footer arabic">
+            <p>Created because saba salameh — !قالت: “مش فاهمة ” 😌</p>
+            <p style="margin-top: 15px; font-size: 1.3rem; font-weight: 500;">Designed by Masa Al.Mahasneh</p>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs Functionality
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show target section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+                
+                // Scroll to section
+                document.getElementById(targetId).scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+        
+        // Auto-activate sections on scroll
+        const sections = document.querySelectorAll('.content-section');
+        const navTabs = document.querySelectorAll('.nav-tab');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const id = entry.target.id;
+                    
+                    // Update active nav tab
+                    navTabs.forEach(tab => {
+                        tab.classList.remove('active');
+                        if (tab.getAttribute('data-target') === id) {
+                            tab.classList.add('active');
+                        }
+                    });
+                }
+            });
+        }, { threshold: 0.3 });
+        
+        sections.forEach(section => {
+            observer.observe(section);
+        });
+        
+        // Add animation to cards on scroll
+        const cardObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.content-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(20px)';
+            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            cardObserver.observe(card);
+        });
+        
+        // Print keyboard shortcut
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'p') {
+                e.preventDefault();
+                alert('For best printing results, use "Print to PDF" and select "Background graphics" in print settings.');
+            }
+        });
+    </script>
+</body>
+</html>
